@@ -1,0 +1,116 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://ui/gallery_guide.tscn" id="2_guide"]
+[ext_resource type="PackedScene" path="res://ui/settings_menu.tscn" id="3_settings"]
+
+[sub_resource type="StyleBoxFlat" id="BtnNormal"]
+bg_color = Color(0.3, 0.26, 0.22, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 30.0
+content_margin_top = 11.0
+content_margin_right = 30.0
+content_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxFlat" id="BtnHover"]
+bg_color = Color(0.42, 0.36, 0.3, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 30.0
+content_margin_top = 11.0
+content_margin_right = 30.0
+content_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxFlat" id="BtnPressed"]
+bg_color = Color(0.22, 0.19, 0.16, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 30.0
+content_margin_top = 11.0
+content_margin_right = 30.0
+content_margin_bottom = 11.0
+
+[node name="MainMenu" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.09, 0.075, 0.06, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="Center/VBox"]
+theme_override_font_sizes/font_size = 46
+theme_override_colors/font_color = Color(0.96, 0.93, 0.88, 1)
+text = "3D Art Gallery Explorer"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="Center/VBox"]
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.8, 0.66, 0.45, 1)
+text = "A virtual museum walkthrough"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Center/VBox"]
+custom_minimum_size = Vector2(0, 28)
+
+[node name="StartButton" type="Button" parent="Center/VBox"]
+theme_override_colors/font_color = Color(0.95, 0.9, 0.83, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.62, 1)
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+text = "Start Exploring"
+
+[node name="GuideButton" type="Button" parent="Center/VBox"]
+theme_override_colors/font_color = Color(0.95, 0.9, 0.83, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.62, 1)
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+text = "Gallery Guide"
+
+[node name="SettingsButton" type="Button" parent="Center/VBox"]
+theme_override_colors/font_color = Color(0.95, 0.9, 0.83, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.62, 1)
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+text = "Settings"
+
+[node name="ExitButton" type="Button" parent="Center/VBox"]
+theme_override_colors/font_color = Color(0.95, 0.9, 0.83, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.62, 1)
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+text = "Exit"
+
+[node name="Guide" parent="." instance=ExtResource("2_guide")]
+unique_name_in_owner = true
+
+[node name="Settings" parent="." instance=ExtResource("3_settings")]
+unique_name_in_owner = true
+
+[connection signal="pressed" from="Center/VBox/StartButton" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Center/VBox/GuideButton" to="." method="_on_guide_pressed"]
+[connection signal="pressed" from="Center/VBox/SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Center/VBox/ExitButton" to="." method="_on_exit_pressed"]

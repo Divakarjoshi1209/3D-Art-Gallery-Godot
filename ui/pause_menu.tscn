@@ -1,0 +1,124 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_pause"]
+[ext_resource type="PackedScene" path="res://ui/gallery_guide.tscn" id="2_guide"]
+[ext_resource type="PackedScene" path="res://ui/settings_menu.tscn" id="3_settings"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.14, 0.12, 0.1, 0.98)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 44.0
+content_margin_top = 30.0
+content_margin_right = 44.0
+content_margin_bottom = 30.0
+
+[sub_resource type="StyleBoxFlat" id="BtnNormal"]
+bg_color = Color(0.3, 0.26, 0.22, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 30.0
+content_margin_top = 11.0
+content_margin_right = 30.0
+content_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxFlat" id="BtnHover"]
+bg_color = Color(0.42, 0.36, 0.3, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 30.0
+content_margin_top = 11.0
+content_margin_right = 30.0
+content_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxFlat" id="BtnPressed"]
+bg_color = Color(0.22, 0.19, 0.16, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 30.0
+content_margin_top = 11.0
+content_margin_right = 30.0
+content_margin_bottom = 11.0
+
+[node name="PauseMenu" type="CanvasLayer" groups=["pause_menu"]]
+visible = false
+script = ExtResource("1_pause")
+
+[node name="Root" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Dim" type="ColorRect" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Root/Center"]
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Margin" type="MarginContainer" parent="Root/Center/Panel"]
+
+[node name="VBox" type="VBoxContainer" parent="Root/Center/Panel/Margin"]
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Root/Center/Panel/Margin/VBox"]
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.96, 0.93, 0.88, 1)
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Root/Center/Panel/Margin/VBox"]
+theme_override_colors/font_color = Color(0.95, 0.9, 0.83, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.62, 1)
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+text = "Resume"
+
+[node name="GuideButton" type="Button" parent="Root/Center/Panel/Margin/VBox"]
+theme_override_colors/font_color = Color(0.95, 0.9, 0.83, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.62, 1)
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+text = "Gallery Guide"
+
+[node name="SettingsButton" type="Button" parent="Root/Center/Panel/Margin/VBox"]
+theme_override_colors/font_color = Color(0.95, 0.9, 0.83, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.62, 1)
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+text = "Settings"
+
+[node name="MenuButton" type="Button" parent="Root/Center/Panel/Margin/VBox"]
+theme_override_colors/font_color = Color(0.95, 0.9, 0.83, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.62, 1)
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+text = "Main Menu"
+
+[node name="Guide" parent="Root" instance=ExtResource("2_guide")]
+
+[node name="Settings" parent="Root" instance=ExtResource("3_settings")]
+
+[connection signal="pressed" from="Root/Center/Panel/Margin/VBox/ResumeButton" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Root/Center/Panel/Margin/VBox/GuideButton" to="." method="_on_guide_pressed"]
+[connection signal="pressed" from="Root/Center/Panel/Margin/VBox/SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Root/Center/Panel/Margin/VBox/MenuButton" to="." method="_on_menu_pressed"]

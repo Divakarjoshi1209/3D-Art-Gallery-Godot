@@ -1,0 +1,460 @@
+[gd_scene format=3 uid="uid://bk1iip5n5nbya"]
+
+[ext_resource type="Script" uid="uid://vkuv5o02y4wq" path="res://scripts/gallery.gd" id="1_gallery"]
+[ext_resource type="PackedScene" path="res://scenes/artwork.tscn" id="2_art"]
+[ext_resource type="PackedScene" path="res://scenes/sculpture.tscn" id="3_scu"]
+[ext_resource type="PackedScene" path="res://scenes/bench.tscn" id="4_bench"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://ui/info_panel.tscn" id="7_info"]
+[ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="8_pause"]
+[ext_resource type="Material" path="res://assets/materials/wood.tres" id="9_wood"]
+[ext_resource type="Material" path="res://assets/materials/metal.tres" id="10_metal"]
+[ext_resource type="Material" path="res://assets/materials/frame.tres" id="11_frame"]
+[ext_resource type="Script" uid="uid://cdkjhm7r2v1ax" path="res://scripts/decorations.gd" id="12_deco"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.08, 0.07, 0.06, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.47, 0.42, 1)
+ambient_light_energy = 0.8
+
+[sub_resource type="StandardMaterial3D" id="EmissiveMat"]
+albedo_color = Color(1, 0.92, 0.8, 1)
+emission_enabled = true
+emission = Color(1, 0.85, 0.6, 1)
+emission_energy_multiplier = 1.3
+
+[sub_resource type="BoxMesh" id="PanelMesh"]
+size = Vector3(0.6, 0.03, 0.6)
+
+[sub_resource type="BoxMesh" id="DeskTopMesh"]
+size = Vector3(0.85, 0.07, 2.3)
+
+[sub_resource type="BoxMesh" id="DeskPanelMesh"]
+size = Vector3(0.05, 1, 2.3)
+
+[sub_resource type="BoxMesh" id="DeskLegMesh"]
+size = Vector3(0.07, 1, 0.07)
+
+[sub_resource type="BoxShape3D" id="DeskShape"]
+size = Vector3(0.85, 1.08, 2.3)
+
+[sub_resource type="BoxMesh" id="SignBackMesh"]
+size = Vector3(4.6, 0.55, 0.06)
+
+[node name="Gallery" type="Node3D" unique_id=2081479444]
+script = ExtResource("1_gallery")
+
+[node name="Layout" type="Node3D" parent="." unique_id=602021797]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1897454502]
+environment = SubResource("Env")
+
+[node name="Lights" type="Node3D" parent="." unique_id=178110451]
+
+[node name="Omni_Entrance" type="OmniLight3D" parent="Lights" unique_id=750768471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 4.1, 11)
+light_color = Color(1, 0.9, 0.78, 1)
+omni_range = 8.0
+
+[node name="Omni_Hall_01" type="OmniLight3D" parent="Lights" unique_id=829534223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 4.1, 0)
+light_color = Color(1, 0.9, 0.78, 1)
+light_energy = 0.95
+omni_range = 9.0
+
+[node name="Omni_Hall_02" type="OmniLight3D" parent="Lights" unique_id=737387362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 4.1, 0)
+light_color = Color(1, 0.9, 0.78, 1)
+light_energy = 0.95
+omni_range = 9.0
+
+[node name="Omni_Classical" type="OmniLight3D" parent="Lights" unique_id=1743603511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 4.1, -9)
+light_color = Color(1, 0.9, 0.78, 1)
+light_energy = 0.9
+omni_range = 8.0
+
+[node name="Omni_Modern" type="OmniLight3D" parent="Lights" unique_id=945853990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, -9)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.05
+omni_range = 8.0
+
+[node name="Omni_Sculpture" type="OmniLight3D" parent="Lights" unique_id=152202909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 4.1, -9)
+light_color = Color(1, 0.9, 0.78, 1)
+light_energy = 0.95
+omni_range = 8.0
+
+[node name="Omni_SE" type="OmniLight3D" parent="Lights" unique_id=1312597803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 4.1, 9.5)
+light_color = Color(1, 0.9, 0.78, 1)
+omni_range = 8.5
+
+[node name="Spot_Hall_01" type="SpotLight3D" parent="Lights" unique_id=1516489844]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, 5.5, 2.9, -1)
+light_color = Color(1, 0.9, 0.77, 1)
+light_energy = 1.35
+shadow_enabled = true
+spot_range = 6.0
+spot_attenuation = 1.1
+spot_angle = 30.0
+
+[node name="Spot_Hall_02" type="SpotLight3D" parent="Lights" unique_id=1878972632]
+transform = Transform3D(-4.371139e-08, 0.57357645, 0.81915206, 0, 0.81915206, -0.57357645, -1, -2.5071824e-08, -3.5806274e-08, -10.5, 2.9, 0)
+light_color = Color(1, 0.9, 0.77, 1)
+light_energy = 1.35
+spot_range = 6.0
+spot_attenuation = 1.1
+spot_angle = 30.0
+
+[node name="Spot_Classical_01" type="SpotLight3D" parent="Lights" unique_id=95200456]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, -18.3, 2.9, -12)
+light_color = Color(1, 0.9, 0.77, 1)
+light_energy = 1.35
+shadow_enabled = true
+spot_range = 6.0
+spot_attenuation = 1.1
+spot_angle = 30.0
+
+[node name="Spot_Classical_02" type="SpotLight3D" parent="Lights" unique_id=2059806718]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, -15.9, 2.9, -12)
+light_color = Color(1, 0.9, 0.77, 1)
+light_energy = 1.35
+spot_range = 6.0
+spot_attenuation = 1.1
+spot_angle = 30.0
+
+[node name="Spot_Classical_03" type="SpotLight3D" parent="Lights" unique_id=1115443274]
+transform = Transform3D(-4.371139e-08, 0.57357645, 0.81915206, 0, 0.81915206, -0.57357645, -1, -2.5071824e-08, -3.5806274e-08, -17.5, 2.9, -11.5)
+light_color = Color(1, 0.9, 0.77, 1)
+light_energy = 1.35
+spot_range = 6.0
+spot_attenuation = 1.1
+spot_angle = 30.0
+
+[node name="Spot_Classical_04" type="SpotLight3D" parent="Lights" unique_id=1294094738]
+transform = Transform3D(-4.371139e-08, -0.57357645, -0.81915206, 0, 0.81915206, -0.57357645, 1, -2.5071824e-08, -3.5806274e-08, -8.95, 2.9, -11.2)
+light_color = Color(1, 0.9, 0.77, 1)
+light_energy = 1.35
+spot_range = 6.0
+spot_attenuation = 1.1
+spot_angle = 30.0
+
+[node name="Spot_Modern_01" type="SpotLight3D" parent="Lights" unique_id=63741056]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, -4.6, 2.9, -12)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 1.4
+shadow_enabled = true
+spot_range = 6.0
+spot_attenuation = 1.1
+spot_angle = 30.0
+
+[node name="Spot_Modern_02" type="SpotLight3D" parent="Lights" unique_id=86386402]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, -1.6, 2.9, -12)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 1.4
+spot_range = 6.0
+spot_attenuation = 1.1
+spot_angle = 30.0
+
+[node name="Spot_Modern_03" type="SpotLight3D" parent="Lights" unique_id=622917940]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, 2.4, 2.9, -12)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 1.4
+spot_range = 6.0
+spot_attenuation = 1.1
+spot_angle = 30.0
+
+[node name="Spot_SE_01" type="SpotLight3D" parent="Lights" unique_id=700867204]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, 7, 2.9, 6)
+light_color = Color(1, 0.89, 0.75, 1)
+light_energy = 1.45
+shadow_enabled = true
+spot_range = 6.5
+spot_attenuation = 1.1
+spot_angle = 32.0
+
+[node name="Spot_SE_02" type="SpotLight3D" parent="Lights" unique_id=508212213]
+transform = Transform3D(-4.371139e-08, 0.57357645, 0.81915206, 0, 0.81915206, -0.57357645, -1, -2.5071824e-08, -3.5806274e-08, 7.45, 2.9, 10.5)
+light_color = Color(1, 0.89, 0.75, 1)
+light_energy = 1.35
+spot_range = 6.0
+spot_attenuation = 1.1
+spot_angle = 30.0
+
+[node name="Spot_SE_03" type="SpotLight3D" parent="Lights" unique_id=1598706291]
+transform = Transform3D(-4.371139e-08, -0.57357645, -0.81915206, 0, 0.81915206, -0.57357645, 1, -2.5071824e-08, -3.5806274e-08, 17.55, 2.9, 9.8)
+light_color = Color(1, 0.89, 0.75, 1)
+light_energy = 1.35
+spot_range = 6.0
+spot_attenuation = 1.1
+spot_angle = 30.0
+
+[node name="Spot_SE_04" type="SpotLight3D" parent="Lights" unique_id=2125928299]
+transform = Transform3D(-1, -5.0143647e-08, -7.161255e-08, 0, 0.81915206, -0.57357645, 8.742278e-08, -0.57357645, -0.81915206, 7.5, 2.9, 13)
+light_color = Color(1, 0.89, 0.75, 1)
+light_energy = 1.35
+spot_range = 6.0
+spot_attenuation = 1.1
+spot_angle = 30.0
+
+[node name="Top_Sculpture_01" type="SpotLight3D" parent="Lights" unique_id=972246775]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 9.5, 3.6, -12)
+light_color = Color(1, 0.92, 0.82, 1)
+light_energy = 1.2
+shadow_enabled = true
+spot_attenuation = 1.1
+
+[node name="Top_Sculpture_02" type="SpotLight3D" parent="Lights" unique_id=1389252402]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 17.8, 3.6, -12)
+light_color = Color(1, 0.92, 0.82, 1)
+light_energy = 1.2
+spot_attenuation = 1.1
+
+[node name="Top_Sculpture_03" type="SpotLight3D" parent="Lights" unique_id=1075396973]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 17.8, 3.6, -5.2)
+light_color = Color(1, 0.92, 0.82, 1)
+light_energy = 1.2
+spot_attenuation = 1.1
+
+[node name="Top_Sculpture_04" type="SpotLight3D" parent="Lights" unique_id=1950525989]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 9.5, 3.6, -5.2)
+light_color = Color(1, 0.92, 0.82, 1)
+light_energy = 1.2
+spot_attenuation = 1.1
+
+[node name="Fixtures" type="Node3D" parent="." unique_id=912602963]
+
+[node name="Panel_Entrance" type="MeshInstance3D" parent="Fixtures" unique_id=507671386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 4.42, 11)
+material_override = SubResource("EmissiveMat")
+mesh = SubResource("PanelMesh")
+
+[node name="Panel_Hall_01" type="MeshInstance3D" parent="Fixtures" unique_id=1902892373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 4.42, 0)
+material_override = SubResource("EmissiveMat")
+mesh = SubResource("PanelMesh")
+
+[node name="Panel_Hall_02" type="MeshInstance3D" parent="Fixtures" unique_id=1379846353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 4.42, 0)
+material_override = SubResource("EmissiveMat")
+mesh = SubResource("PanelMesh")
+
+[node name="Panel_Classical" type="MeshInstance3D" parent="Fixtures" unique_id=320699089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 4.42, -9)
+material_override = SubResource("EmissiveMat")
+mesh = SubResource("PanelMesh")
+
+[node name="Panel_Modern" type="MeshInstance3D" parent="Fixtures" unique_id=77742526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.42, -9)
+material_override = SubResource("EmissiveMat")
+mesh = SubResource("PanelMesh")
+
+[node name="Panel_Sculpture" type="MeshInstance3D" parent="Fixtures" unique_id=1968962760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 4.42, -9)
+material_override = SubResource("EmissiveMat")
+mesh = SubResource("PanelMesh")
+
+[node name="Panel_SE" type="MeshInstance3D" parent="Fixtures" unique_id=1081581052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 4.42, 9.5)
+material_override = SubResource("EmissiveMat")
+mesh = SubResource("PanelMesh")
+
+[node name="Entrance" type="Node3D" parent="." unique_id=634332205]
+
+[node name="ReceptionDesk" type="StaticBody3D" parent="Entrance" unique_id=222265030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 0, 10.5)
+
+[node name="Top" type="MeshInstance3D" parent="Entrance/ReceptionDesk" unique_id=1677841302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 1.04, 0)
+material_override = ExtResource("9_wood")
+mesh = SubResource("DeskTopMesh")
+
+[node name="FrontPanel" type="MeshInstance3D" parent="Entrance/ReceptionDesk" unique_id=1533274655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 0.5, 0)
+material_override = ExtResource("9_wood")
+mesh = SubResource("DeskPanelMesh")
+
+[node name="Leg1" type="MeshInstance3D" parent="Entrance/ReceptionDesk" unique_id=516798635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.5, -1.05)
+material_override = ExtResource("10_metal")
+mesh = SubResource("DeskLegMesh")
+
+[node name="Leg2" type="MeshInstance3D" parent="Entrance/ReceptionDesk" unique_id=191612508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.5, 1.05)
+material_override = ExtResource("10_metal")
+mesh = SubResource("DeskLegMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entrance/ReceptionDesk" unique_id=448356139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.54, 0)
+shape = SubResource("DeskShape")
+
+[node name="Signage" type="Node3D" parent="Entrance" unique_id=317447777]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 3.1, 3.6)
+
+[node name="Backing" type="MeshInstance3D" parent="Entrance/Signage" unique_id=1543637721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.03)
+material_override = ExtResource("11_frame")
+mesh = SubResource("SignBackMesh")
+
+[node name="TitleLabel" type="Label3D" parent="Entrance/Signage" unique_id=1636285196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+pixel_size = 0.0032
+modulate = Color(0.96, 0.92, 0.84, 1)
+text = "3D ART GALLERY EXPLORER"
+font_size = 56
+
+[node name="Bench_Entrance" parent="Entrance" unique_id=2042392478 instance=ExtResource("4_bench")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.2, 0, 13.6)
+
+[node name="MainHall" type="Node3D" parent="." unique_id=1752311770]
+
+[node name="Artwork_Hall_01" parent="MainHall" unique_id=1340391304 instance=ExtResource("2_art")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.82, 1.55, 0)
+art_id = "hall-01"
+canvas_size = Vector2(1.4, 1.9)
+
+[node name="Artwork_Hall_02" parent="MainHall" unique_id=803239089 instance=ExtResource("2_art")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.55, -3.325)
+art_id = "hall-02"
+canvas_size = Vector2(1.4, 1.9)
+
+[node name="Signs" type="Node3D" parent="MainHall" unique_id=585805882]
+
+[node name="SignClassical" type="Label3D" parent="MainHall/Signs" unique_id=240325806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.32, -3.42)
+pixel_size = 0.003
+modulate = Color(0.24, 0.19, 0.15, 1)
+text = "CLASSICAL ART"
+font_size = 48
+
+[node name="SignModern" type="Label3D" parent="MainHall/Signs" unique_id=1438918655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.32, -3.42)
+pixel_size = 0.003
+modulate = Color(0.24, 0.19, 0.15, 1)
+text = "MODERN ART"
+font_size = 48
+
+[node name="SignSculpture" type="Label3D" parent="MainHall/Signs" unique_id=1861999408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3.32, -3.42)
+pixel_size = 0.003
+modulate = Color(0.24, 0.19, 0.15, 1)
+text = "SCULPTURE ROOM"
+font_size = 48
+
+[node name="SignSE" type="Label3D" parent="MainHall/Signs" unique_id=1087242488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 3.32, 3.42)
+pixel_size = 0.003
+modulate = Color(0.24, 0.19, 0.15, 1)
+text = "SPECIAL EXHIBITION"
+font_size = 48
+
+[node name="Bench_Hall_01" parent="MainHall" unique_id=715940414 instance=ExtResource("4_bench")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.5, 0, 3.18)
+
+[node name="Bench_Hall_02" parent="MainHall" unique_id=1866589510 instance=ExtResource("4_bench")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.5, 0, 3.18)
+
+[node name="Classical" type="Node3D" parent="." unique_id=283984837]
+
+[node name="Artwork_Classical_01" parent="Classical" unique_id=1585136066 instance=ExtResource("2_art")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.3, 1.55, -14.325)
+art_id = "classical-01"
+canvas_size = Vector2(0.9, 1.3)
+
+[node name="Artwork_Classical_02" parent="Classical" unique_id=1290188140 instance=ExtResource("2_art")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 1.55, -14.325)
+art_id = "classical-02"
+
+[node name="Artwork_Classical_03" parent="Classical" unique_id=465582494 instance=ExtResource("2_art")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.825, 1.55, -11.5)
+art_id = "classical-03"
+canvas_size = Vector2(0.75, 1)
+
+[node name="Artwork_Classical_04" parent="Classical" unique_id=1512028500 instance=ExtResource("2_art")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.675, 1.55, -11.2)
+art_id = "classical-04"
+canvas_size = Vector2(0.9, 1.3)
+
+[node name="Bench_Classical" parent="Classical" unique_id=2126793148 instance=ExtResource("4_bench")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.5, 0, -3.95)
+
+[node name="Modern" type="Node3D" parent="." unique_id=601941998]
+
+[node name="Artwork_Modern_01" parent="Modern" unique_id=1741847164 instance=ExtResource("2_art")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 1.55, -14.325)
+art_id = "modern-01"
+
+[node name="Artwork_Modern_02" parent="Modern" unique_id=1442703707 instance=ExtResource("2_art")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.55, -14.325)
+art_id = "modern-02"
+canvas_size = Vector2(0.9, 1.3)
+
+[node name="Artwork_Modern_03" parent="Modern" unique_id=993938921 instance=ExtResource("2_art")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 1.55, -14.325)
+art_id = "modern-03"
+canvas_size = Vector2(0.75, 1)
+
+[node name="Bench_Modern" parent="Modern" unique_id=543093752 instance=ExtResource("4_bench")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.3, 0.09956455, -4)
+
+[node name="Sculpture" type="Node3D" parent="." unique_id=1020171267]
+
+[node name="Sculpture_01" parent="Sculpture" unique_id=1337209611 instance=ExtResource("3_scu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, -12)
+scu_id = "scu-01"
+
+[node name="Sculpture_02" parent="Sculpture" unique_id=535284527 instance=ExtResource("3_scu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.8, 0, -12)
+scu_id = "scu-02"
+
+[node name="Sculpture_03" parent="Sculpture" unique_id=13157539 instance=ExtResource("3_scu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.8, 0, -5.2)
+scu_id = "scu-03"
+
+[node name="Sculpture_04" parent="Sculpture" unique_id=1998732195 instance=ExtResource("3_scu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, -5.2)
+scu_id = "scu-04"
+
+[node name="Bench_Sculpture" parent="Sculpture" unique_id=1039021998 instance=ExtResource("4_bench")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14, 0, -3.8)
+
+[node name="SpecialExhibition" type="Node3D" parent="." unique_id=1989436008]
+
+[node name="Artwork_SE_01" parent="SpecialExhibition" unique_id=920290272 instance=ExtResource("2_art")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.55, 3.675)
+art_id = "se-01"
+canvas_size = Vector2(1.8, 2.4)
+
+[node name="Artwork_SE_02" parent="SpecialExhibition" unique_id=971087246 instance=ExtResource("2_art")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.175, 1.55, 10.5)
+art_id = "se-02"
+canvas_size = Vector2(1.4, 1.9)
+
+[node name="Artwork_SE_03" parent="SpecialExhibition" unique_id=1683384721 instance=ExtResource("2_art")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.825, 1.55, 9.8)
+art_id = "se-03"
+
+[node name="Artwork_SE_04" parent="SpecialExhibition" unique_id=1098952072 instance=ExtResource("2_art")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.5, 1.55, 15.325)
+art_id = "se-04"
+canvas_size = Vector2(0.9, 1.3)
+
+[node name="Bench_SE" parent="SpecialExhibition" unique_id=1136634606 instance=ExtResource("4_bench")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.5, 0, 14.7)
+
+[node name="Decorations" type="Node3D" parent="." unique_id=1467705612]
+script = ExtResource("12_deco")
+
+[node name="Player" parent="." unique_id=1803396182 instance=ExtResource("5_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 13.4)
+
+[node name="HUD" parent="." unique_id=1512112127 instance=ExtResource("6_hud")]
+
+[node name="InfoPanel" parent="." unique_id=1437740420 instance=ExtResource("7_info")]
+
+[node name="PauseMenu" parent="." unique_id=67779364 instance=ExtResource("8_pause")]

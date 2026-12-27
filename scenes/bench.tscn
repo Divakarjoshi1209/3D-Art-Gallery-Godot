@@ -1,0 +1,52 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/wood.tres" id="1_wood"]
+[ext_resource type="Material" path="res://assets/materials/metal.tres" id="2_metal"]
+
+[sub_resource type="BoxMesh" id="SeatMesh"]
+size = Vector3(1.9, 0.07, 0.5)
+
+[sub_resource type="BoxMesh" id="LegMesh"]
+size = Vector3(0.07, 0.43, 0.07)
+
+[sub_resource type="BoxMesh" id="BackMesh"]
+size = Vector3(1.9, 0.42, 0.06)
+
+[sub_resource type="BoxShape3D" id="SeatShape"]
+size = Vector3(1.9, 0.9, 0.55)
+
+[node name="Bench" type="StaticBody3D"]
+
+[node name="Seat" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.44, 0)
+mesh = SubResource("SeatMesh")
+material_override = ExtResource("1_wood")
+
+[node name="Backrest" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.83, -0.24)
+mesh = SubResource("BackMesh")
+material_override = ExtResource("1_wood")
+
+[node name="Leg1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.78, 0.22, -0.16)
+mesh = SubResource("LegMesh")
+material_override = ExtResource("2_metal")
+
+[node name="Leg2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.78, 0.22, 0.16)
+mesh = SubResource("LegMesh")
+material_override = ExtResource("2_metal")
+
+[node name="Leg3" type="MeshInstance3D" parent="."]
+position = Vector3(0.78, 0.22, -0.16)
+mesh = SubResource("LegMesh")
+material_override = ExtResource("2_metal")
+
+[node name="Leg4" type="MeshInstance3D" parent="."]
+position = Vector3(0.78, 0.22, 0.16)
+mesh = SubResource("LegMesh")
+material_override = ExtResource("2_metal")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("SeatShape")

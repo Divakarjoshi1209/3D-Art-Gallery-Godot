@@ -1,0 +1,117 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/settings_menu.gd" id="1_settings"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.14, 0.12, 0.1, 0.98)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 40.0
+content_margin_top = 28.0
+content_margin_right = 40.0
+content_margin_bottom = 28.0
+
+[sub_resource type="StyleBoxFlat" id="BtnNormal"]
+bg_color = Color(0.3, 0.26, 0.22, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="BtnHover"]
+bg_color = Color(0.42, 0.36, 0.3, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="BtnPressed"]
+bg_color = Color(0.22, 0.19, 0.16, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+
+[node name="Settings" type="Control" groups=["settings_menu"]]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_settings")
+
+[node name="Root" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Dim" type="ColorRect" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.68)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Root/Center"]
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Margin" type="MarginContainer" parent="Root/Center/Panel"]
+
+[node name="VBox" type="VBoxContainer" parent="Root/Center/Panel/Margin"]
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Root/Center/Panel/Margin/VBox"]
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.96, 0.93, 0.88, 1)
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="SensitivityLabel" type="Label" parent="Root/Center/Panel/Margin/VBox"]
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.9, 0.87, 0.82, 1)
+text = "Mouse Sensitivity"
+
+[node name="SensitivitySlider" type="HSlider" parent="Root/Center/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(340, 0)
+min_value = 0.25
+max_value = 3.0
+step = 0.05
+value = 1.0
+
+[node name="ValueLabel" type="Label" parent="Root/Center/Panel/Margin/VBox"]
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.8, 0.66, 0.45, 1)
+text = "100%"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Root/Center/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 8)
+
+[node name="BackButton" type="Button" parent="Root/Center/Panel/Margin/VBox"]
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.95, 0.9, 0.83, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.62, 1)
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+text = "Back"
+
+[connection signal="value_changed" from="Root/Center/Panel/Margin/VBox/SensitivitySlider" to="." method="_on_sensitivity_changed"]
+[connection signal="pressed" from="Root/Center/Panel/Margin/VBox/BackButton" to="." method="_on_back_pressed"]

@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/artwork.gd" id="1_art"]
+
+[sub_resource type="PlaneMesh" id="CanvasPlane"]
+orientation = 2
+size = Vector2(1, 1)
+
+[sub_resource type="BoxShape3D" id="AreaShape"]
+size = Vector3(1.8, 1.8, 1.2)
+
+[node name="Artwork" type="Node3D"]
+script = ExtResource("1_art")
+
+[node name="Canvas" type="Node3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Canvas"]
+mesh = SubResource("CanvasPlane")
+
+[node name="Frame" type="Node3D" parent="."]
+
+[node name="Plaque" type="Node3D" parent="."]
+
+[node name="InteractArea" type="Area3D" parent="."]
+position = Vector3(0, 0, 0.7)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea"]
+shape = SubResource("AreaShape")
